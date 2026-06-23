@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SyncWatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-container">
+        <span class="logo-icon">🎬</span>
+        <h1 class="logo-text">Sync<span>Watch</span></h1>
+      </div>
+      <div id="connection-status" class="status-indicator disconnected" title="Disconnected"></div>
+    </header>
+
+    <!-- Main Screens Container -->
+    <main class="app-main">
+      
+      <!-- SCREEN: HOME -->
+      <section id="screen-home" class="screen active">
+        <div class="card intro-card">
+          <h2>Start a Watch Party</h2>
+          <p>Synchronize your favorite streaming sites with friends in real-time.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="input-nickname">Your Nickname</label>
+          <input type="text" id="input-nickname" placeholder="Enter nickname..." autocomplete="off">
+        </div>
+
+        <div class="button-group-vertical">
+          <button id="btn-create-room" class="btn btn-primary btn-large">
+            <span class="icon">➕</span> Create Room
+          </button>
+          
+          <div class="separator-text"><span>or join existing</span></div>
+          
+          <div class="join-input-group">
+            <input type="text" id="input-room-code" placeholder="Enter 8-char room code..." maxlength="8">
+            <button id="btn-join-room" class="btn btn-secondary">Join</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN: ROOM -->
+      <section id="screen-room" class="screen">
+        <!-- Room Info Card -->
+        <div class="card room-card">
+          <div class="room-info-header">
+            <div class="room-meta">
+              <span class="mode-badge" id="badge-room-mode">Collaborative</span>
+              <span class="room-code-label">Room Code</span>
+            </div>
+            <div class="room-code-display">
+              <span id="text-room-code">--------</span>
+              <button id="btn-copy-code" class="btn-icon" title="Copy Code">📋</button>
+            </div>
+          </div>
+          <button id="btn-share-link" class="btn btn-outline btn-small btn-full">
+            🔗 Copy Invite Link
+          </button>
+        </div>
+
+        <!-- Voice Chat Control Panel (WebRTC) -->
+        <div class="card voice-card">
+          <div class="voice-header">
+            <h3>🎙️ Voice Chat</h3>
+            <span id="voice-status" class="voice-status-off">Off</span>
+          </div>
+          <div class="voice-controls">
+            <button id="btn-toggle-voice" class="btn btn-secondary btn-small">Join Voice</button>
+            <div class="voice-actions hidden" id="voice-actions-panel">
+              <button id="btn-mute" class="btn btn-icon-round" title="Mute Mic">🎤</button>
+              <button id="btn-push-to-talk" class="btn btn-danger btn-small btn-ptt">Hold to Talk</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Tab Toggle (Participants / Chat) -->
+        <div class="room-tabs">
+          <button id="tab-participants" class="room-tab-btn active">Participants (<span id="count-participants">0</span>)</button>
+          <button id="tab-chat" class="room-tab-btn">Chat <span id="chat-badge" class="badge hidden">0</span></button>
+        </div>
+
+        <!-- Tab Body: Participants -->
+        <div id="room-tab-content-participants" class="tab-content active">
+          <div id="list-participants" class="participants-list">
+            <!-- Dynamic participant elements inserted here -->
+          </div>
+        </div>
+
+        <!-- Tab Body: Chat -->
+        <div id="room-tab-content-chat" class="tab-content">
+          <div id="chat-messages" class="chat-messages-container">
+            <!-- Messages and notifications -->
+          </div>
+          <div id="typing-indicator" class="typing-indicator hidden">
+            <span id="typing-text">Someone is typing...</span>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="input-chat-message" placeholder="Type a message...">
+            <button id="btn-send-chat" class="btn btn-primary btn-icon-only">➔</button>
+          </div>
+        </div>
+
+        <button id="btn-leave-room" class="btn btn-danger btn-full margin-top-auto">🚪 Leave Room</button>
+      </section>
+
+      <!-- SCREEN: SETTINGS -->
+      <section id="screen-settings" class="screen">
+        <h2>Preferences</h2>
+        
+        <div class="card settings-card">
+          <div class="form-group">
+            <label for="settings-username">Username</label>
+            <input type="text" id="settings-username" placeholder="Username...">
+          </div>
+
+          <div class="form-group">
+            <label>Choose Avatar</label>
+            <div class="avatar-grid" id="avatar-picker">
+              <!-- Dynamically populated avatar choices -->
+            </div>
+          </div>
+
+          <div class="setting-toggle-group">
+            <div class="toggle-info">
+              <span class="setting-title">Auto Sync</span>
+              <span class="setting-desc">Automatically synchronize video playback</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settings-auto-sync" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <div class="setting-toggle-group">
+            <div class="toggle-info">
+              <span class="setting-title">Notifications</span>
+              <span class="setting-desc">Show presence and sync overlays in-video</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settings-notifications" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="settings-server-url">Server URL</label>
+            <input type="text" id="settings-server-url" value="http://localhost:5000">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Navigation Tabs -->
+    <nav class="app-navigation">
+      <button class="nav-tab active" data-screen="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-text">Home</span>
+      </button>
+      <button class="nav-tab hidden" data-screen="room" id="nav-tab-room">
+        <span class="nav-icon">🎬</span>
+        <span class="nav-text">Room</span>
+      </button>
+      <button class="nav-tab" data-screen="settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-text">Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast-container"></div>
+</body>
+</html>

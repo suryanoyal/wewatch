@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  syncwatch-db:
+    image: mongo:6.0
+    container_name: syncwatch-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - syncwatch-db-data:/data/db
+    restart: unless-stopped
+    networks:
+      - syncwatch-network
+
+  syncwatch-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: syncwatch-server
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://syncwatch-db:27017/syncwatch
+    depends_on:
+      - syncwatch-db
+    restart: unless-stopped
+    networks:
+      - syncwatch-network
+
+volumes:
+  syncwatch-db-data:
+
+networks:
+  syncwatch-network:
+    driver: bridge

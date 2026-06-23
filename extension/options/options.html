@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SyncWatch - Options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <div class="logo-container">
+        <span class="logo-icon">🎬</span>
+        <h1 class="logo-text">Sync<span>Watch</span></h1>
+      </div>
+      <span class="badge">Options & Preferences</span>
+    </header>
+
+    <main class="options-main">
+      <div class="card">
+        <h2>Connection Settings</h2>
+        <div class="form-group">
+          <label for="server-url">Sync Server URL</label>
+          <input type="text" id="server-url" placeholder="http://localhost:5000">
+          <p class="help-text">The websocket signaling and synchronization server URL. Change this only if you are self-hosting your own server.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Synchronization Calibration</h2>
+        <div class="form-group">
+          <label for="drift-threshold">Drift Correction Threshold (milliseconds)</label>
+          <input type="number" id="drift-threshold" min="100" max="5000" step="50" value="500">
+          <p class="help-text">If your local video differs from the room's time by more than this amount, the extension will perform a direct hard seek. Default is 500ms.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="sync-interval">State Update Check Interval (seconds)</label>
+          <input type="number" id="sync-interval" min="1" max="30" step="1" value="5">
+          <p class="help-text">Frequency at which each client checks for sync drift with the server. Default is 5 seconds.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>UI & Experience</h2>
+        <div class="setting-toggle-group">
+          <div class="toggle-info">
+            <span class="setting-title">Enable In-Video Overlays</span>
+            <span class="setting-desc">Show beautiful notifications (like "Surya paused") overlaying the video player directly.</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enable-overlays" checked>
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <div class="setting-toggle-group">
+          <div class="toggle-info">
+            <span class="setting-title">Auto-Join from Shared Links</span>
+            <span class="setting-desc">Automatically detect copied SyncWatch room URLs and prompt to sync.</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="auto-join-links" checked>
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="button-footer">
+        <button id="btn-save" class="btn btn-primary">Save Settings</button>
+        <button id="btn-reset" class="btn btn-secondary">Reset to Defaults</button>
+      </div>
+    </main>
+    
+    <div id="toast" class="toast hidden">Settings saved successfully!</div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
